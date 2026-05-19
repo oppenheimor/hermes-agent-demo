@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Hermes Agent Demo
 
-## Getting Started
+Two Next.js pages backed by Hermes as the agent middle layer:
 
-First, run the development server:
+- `/chat` sends plain chat turns through the local Next API route.
+- `/tools` streams Hermes Responses API events and renders tool progress in a timeline.
+
+The browser calls this app at `/api/hermes`; the Next route calls Hermes' OpenAI-compatible API server. This keeps the Hermes API key server-side.
+
+## Hermes Setup
+
+Enable the Hermes API server in `~/.hermes/.env`:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+API_SERVER_ENABLED=true
+API_SERVER_KEY=change-me-local-dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Restart Hermes Gateway:
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+```bash
+hermes gateway
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Hermes should report:
 
-## Learn More
+```txt
+[API Server] API server listening on http://127.0.0.1:8642
+```
 
-To learn more about Next.js, take a look at the following resources:
+Then start this demo:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+pnpm dev
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Optional app env overrides:
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+HERMES_API_BASE_URL=http://127.0.0.1:8642/v1
+HERMES_API_KEY=change-me-local-dev
+```
